@@ -1,5 +1,5 @@
 // Offline copy of the app. Online visits always fetch the newest version first.
-const CACHE='worthflow-709863898093';
+const CACHE='worthflow-b116b65edbc6';
 const FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('worthflow-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
